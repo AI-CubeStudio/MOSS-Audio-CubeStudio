@@ -1,6 +1,7 @@
 .venv/
 downloads/
 ffmpeg/
+# 本地模型权重体积大，勿提交；部署时在服务器或 CI 中单独下载/挂载。
 weights/
 outputs/
 __pycache__/
