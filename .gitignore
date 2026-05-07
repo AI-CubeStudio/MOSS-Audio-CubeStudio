@@ -4,6 +4,8 @@ ffmpeg/
 # 本地模型权重体积大，勿提交；部署时在服务器或 CI 中单独下载/挂载。
 weights/
 outputs/
+# Streamlit / API 运行时上传目录（可能含大视频），勿提交。
+v2/runtime_uploads/
 __pycache__/
 *.log
 .DS_Store
