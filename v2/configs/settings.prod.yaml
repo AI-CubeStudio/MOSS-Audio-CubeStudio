@@ -1,0 +1,14 @@
+# V2 生产环境配置（示例）
+service:
+  host: "0.0.0.0"
+  port: 18080
+  log_level: "info"
+
+runtime:
+  default_model_id: "OpenMOSS-Team/MOSS-Audio-8B-Instruct"
+  default_device: "cuda:0"
+  max_new_tokens: 1024
+
+task:
+  mode: "queue"
+  retry_times: 2

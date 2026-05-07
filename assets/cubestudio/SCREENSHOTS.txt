@@ -1,0 +1,10 @@
+CubeStudio 文档用截图（请把程序里截的图放到本目录，文件名与 README 一致）
+
+必填（README 引用）:
+  streamlit-overview-e.png  — Streamlit 主界面一屏（建议宽度 ≥1280px，含侧栏 + 主输入区）
+
+可选（需要时在 README 里自行增加一行 Markdown）:
+  streamlit-task-panel.png — 任务状态 + 环形进度 + 总耗时区域特写
+  api-swagger.png          — 浏览器打开 /docs 的截图（可选）
+
+README 引用路径: ./assets/cubestudio/streamlit-overview-e.png
