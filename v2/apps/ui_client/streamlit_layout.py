@@ -203,7 +203,6 @@ def inject_commercial_shell_css() -> None:
     margin-right: auto !important;
   }
   section[data-testid="stSidebar"] [data-testid="stImage"] img {
-    max-height: 3.5rem;
     width: auto !important;
     max-width: 100%;
     margin: 0 auto !important;
@@ -211,6 +210,7 @@ def inject_commercial_shell_css() -> None:
     object-fit: contain;
     background: transparent !important;
     mix-blend-mode: normal;
+    border-radius: 10px !important;
   }
   /* 侧栏完整产品名：略大于正文，避免占满窄侧栏 */
   section[data-testid="stSidebar"] .cs-sidebar-brand-title {

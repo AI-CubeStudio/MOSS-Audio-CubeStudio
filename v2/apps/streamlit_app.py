@@ -22,6 +22,8 @@ from typing import Any
 
 # Streamlit 可能从任意 cwd 启动；须把仓库根（含顶层包 ``v2`` 的目录）加入 sys.path。
 _REPO_ROOT = Path(__file__).resolve().parents[2]
+# 侧栏「界面与 API 流程图」矢量图（与 v2/apps/ui_client/assets/diagrams/cubestudio_ui_flow.mmd 同源）
+_UI_FLOW_DIAGRAM_SVG = _REPO_ROOT / "v2/apps/ui_client/assets/diagrams/cubestudio_ui_flow.svg"
 _root_str = str(_REPO_ROOT)
 if _root_str not in sys.path:
     sys.path.insert(0, _root_str)
@@ -223,6 +225,15 @@ def main() -> None:
         )
         lang = str(st.session_state.get("ui_lang", "zh"))
         st.caption(tr(lang, "sidebar_brand_sub"))
+        if _UI_FLOW_DIAGRAM_SVG.is_file():
+            with st.expander(tr(lang, "ui_workflow_diagram_title"), expanded=False):
+                st.caption(tr(lang, "ui_workflow_diagram_help"))
+                # SVG 必须走「文件路径」交给 st.image：传 bytes 时内部用 PIL 识别格式，会报 UnidentifiedImageError。
+                _flow_path = str(_UI_FLOW_DIAGRAM_SVG)
+                try:
+                    st.image(_flow_path, width="stretch")
+                except TypeError:
+                    st.image(_flow_path, use_container_width=True)
         st.subheader(tr(lang, "sidebar_connection"))
         api_base_url = st.text_input(tr(lang, "api_base_url"), value="http://127.0.0.1:18080")
         poll_interval = st.slider(tr(lang, "poll_interval"), 0.5, 3.0, 1.0, 0.5, help=tr(lang, "poll_interval_help"))
@@ -389,7 +400,7 @@ def main() -> None:
                             _detail = preset_scene_detail(_pr, lang).strip()
                             if _detail:
                                 st.info(_detail)
-                    if st.button(tr(lang, "preset_apply_btn"), type="secondary", use_container_width=True):
+                    if st.button(tr(lang, "preset_apply_btn"), type="secondary", width="stretch"):
                         if not _pid:
                             st.warning(tr(lang, "preset_pick_first"))
                         else:
@@ -472,25 +483,25 @@ def main() -> None:
                         submit_clicked = st.button(
                             tr(lang, "submit_task"),
                             type="primary",
-                            use_container_width=True,
+                            width="stretch",
                         )
                         poll_clicked = st.button(
-                            tr(lang, "refresh_status"), use_container_width=True
+                            tr(lang, "refresh_status"), width="stretch"
                         )
                         cancel_clicked = st.button(
-                            tr(lang, "cancel_task"), use_container_width=True
+                            tr(lang, "cancel_task"), width="stretch"
                         )
                 else:
                     submit_clicked = st.button(
                         tr(lang, "submit_task"),
                         type="primary",
-                        use_container_width=True,
+                        width="stretch",
                     )
                     poll_clicked = st.button(
-                        tr(lang, "refresh_status"), use_container_width=True
+                        tr(lang, "refresh_status"), width="stretch"
                     )
                     cancel_clicked = st.button(
-                        tr(lang, "cancel_task"), use_container_width=True
+                        tr(lang, "cancel_task"), width="stretch"
                     )
 
     with work_r:
@@ -589,7 +600,7 @@ def main() -> None:
                                 format_func=lambda x: tr(lang, f"export_lang_{x}"),
                                 key="v2_export_translate_to",
                             )
-                    if st.button(tr(lang, "export_btn"), use_container_width=True, key="v2_export_btn"):
+                    if st.button(tr(lang, "export_btn"), width="stretch", key="v2_export_btn"):
                         try:
                             ex = call_export_api(
                                 client,

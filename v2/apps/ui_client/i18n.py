@@ -32,6 +32,14 @@ _MESSAGES: dict[str, dict[str, str]] = {
         "zh": "侧栏：连接、布局、模型与解码 · 主区：任务与状态",
         "en": "Sidebar: connection, layout, model & decoding · Main: workbench & status",
     },
+    "ui_workflow_diagram_title": {
+        "zh": "界面与 API 流程图",
+        "en": "UI & API workflow",
+    },
+    "ui_workflow_diagram_help": {
+        "zh": "与 ``cubestudio_ui_flow.mmd`` 同源；可用 pretty-mermaid 换主题后重渲 SVG（见本目录 README）。",
+        "en": "Same source as ``cubestudio_ui_flow.mmd``; re-render the SVG with pretty-mermaid themes (see README in this folder).",
+    },
     "sidebar_layout": {"zh": "主区布局", "en": "Main layout"},
     "ui_main_width_label": {
         "zh": "主工作区宽度（%）",

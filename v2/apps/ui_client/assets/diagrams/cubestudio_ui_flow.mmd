@@ -1,0 +1,20 @@
+flowchart TB
+  subgraph UI["Streamlit"]
+    A["Media and prompt"]
+    B["Submit / Refresh / Cancel"]
+    C["Status and export"]
+    D["Returned output"]
+  end
+  subgraph API["V2 HTTP API"]
+    T["POST /tasks"]
+    G["GET /tasks/{id}"]
+    X["POST /tasks/{id}/cancel"]
+    F["POST /tasks/{id}/export"]
+  end
+  A --> B
+  B -->|create| T
+  T -->|task_id| G
+  G -->|poll| C
+  C --> D
+  B -->|cancel| X
+  C -->|formats| F
