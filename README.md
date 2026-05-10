@@ -58,6 +58,23 @@ pip install fastapi uvicorn streamlit requests
 
 Set **`MOSS_AUDIO_MODEL_ID`** to a Hugging Face repo id or a **local** snapshot directory. This repo resolves paths like `weights/MOSS-Audio-4B-Instruct` from the **repository root** (see `src/hf_inference.py`).
 
+Download snapshots under the repo-root **`weights/`** folder (already listed in **`.gitignore`**, so it will not be committed):
+
+```bash
+mkdir -p weights
+pip install "huggingface_hub[cli]"   # if you do not have huggingface-cli yet
+
+# Pick one (local folder name should match MOSS_AUDIO_MODEL_ID)
+huggingface-cli download OpenMOSS-Team/MOSS-Audio-4B-Instruct \
+  --local-dir weights/MOSS-Audio-4B-Instruct
+huggingface-cli download OpenMOSS-Team/MOSS-Audio-8B-Thinking \
+  --local-dir weights/MOSS-Audio-8B-Thinking
+huggingface-cli download OpenMOSS-Team/MOSS-Audio-8B-Instruct \
+  --local-dir weights/MOSS-Audio-8B-Instruct
+```
+
+See the [Hugging Face collection](https://huggingface.co/collections/OpenMOSS-Team/moss-audio) for more variants. If Hugging Face is slow from your region, use the [ModelScope collection](https://modelscope.cn/collections/openmoss/MOSS-Audio) and place the snapshot under `weights/` with the same folder name.
+
 ```bash
 export MOSS_AUDIO_MODEL_ID="weights/MOSS-Audio-8B-Thinking"
 # or an absolute path:

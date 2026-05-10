@@ -58,9 +58,27 @@ pip install fastapi uvicorn streamlit requests
 
 设置 **`MOSS_AUDIO_MODEL_ID`** 为 Hugging Face 模型 id 或**本地**权重目录。本仓库支持以**仓库根**为基准的相对路径（如 `weights/MOSS-Audio-4B-Instruct`），解析逻辑见 `src/hf_inference.py`。
 
+将权重下载到仓库根下的 **`weights/`** 目录（该目录已在 **`.gitignore`** 中，不会被提交）：
+
+```bash
+mkdir -p weights
+pip install "huggingface_hub[cli]"   # 若尚未安装 huggingface-cli
+
+# 任选其一（目录名需与 MOSS_AUDIO_MODEL_ID 一致）
+huggingface-cli download OpenMOSS-Team/MOSS-Audio-4B-Instruct \
+  --local-dir weights/MOSS-Audio-4B-Instruct
+huggingface-cli download OpenMOSS-Team/MOSS-Audio-8B-Thinking \
+  --local-dir weights/MOSS-Audio-8B-Thinking
+huggingface-cli download OpenMOSS-Team/MOSS-Audio-8B-Instruct \
+  --local-dir weights/MOSS-Audio-8B-Instruct
+```
+
+更多变体见 [Hugging Face 集合](https://huggingface.co/collections/OpenMOSS-Team/moss-audio)；国内网络可改用 [ModelScope 集合](https://modelscope.cn/collections/openmoss/MOSS-Audio) 下载后再放到 `weights/` 下同名目录。
+
 ```bash
 export MOSS_AUDIO_MODEL_ID="weights/MOSS-Audio-8B-Thinking"
-# 或使用绝对路径
+# 或使用绝对路径，例如：
+# export MOSS_AUDIO_MODEL_ID="/path/to/MOSS-Audio-8B-Thinking"
 export MOSS_AUDIO_DEVICE=mps       # Apple Silicon；或 cuda:0 / cpu
 ```
 
