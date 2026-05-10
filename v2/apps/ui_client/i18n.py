@@ -11,7 +11,12 @@ _MESSAGES: dict[str, dict[str, str]] = {
         "zh": "CubeStudio 语音处理器",
         "en": "CubeStudio Audio",
     },
+    # 主区大标题（完整产品名见侧栏 ``sidebar_brand_title``）
     "app_title": {
+        "zh": "语音识别",
+        "en": "Speech recognition",
+    },
+    "sidebar_brand_title": {
         "zh": "CubeStudio 语音处理器",
         "en": "CubeStudio Audio Processor",
     },
@@ -19,11 +24,95 @@ _MESSAGES: dict[str, dict[str, str]] = {
         "zh": "任务化音频理解：媒体优先级与旧版一致 — YouTube > 本地上传或路径的 MP4 视频 > 音频。",
         "en": "Task-based audio understanding. Media priority matches the legacy app: YouTube > local/path MP4 video > audio.",
     },
+    "app_tagline": {
+        "zh": "YouTube / 音视频 / 路径 → 异步任务 · 导出 SRT / VTT",
+        "en": "YouTube, uploads, or paths → async jobs · export SRT / VTT",
+    },
+    "sidebar_brand_sub": {
+        "zh": "侧栏：连接、布局、模型与解码 · 主区：任务与状态",
+        "en": "Sidebar: connection, layout, model & decoding · Main: workbench & status",
+    },
+    "sidebar_layout": {"zh": "主区布局", "en": "Main layout"},
+    "ui_main_width_label": {
+        "zh": "主工作区宽度（%）",
+        "en": "Main work area width (%)",
+    },
+    "ui_main_width_help": {
+        "zh": "相对整行主内容区的占比；越大左侧表单越宽、右侧状态列越窄。可按屏幕与习惯微调。",
+        "en": "Share of the main row for the left workbench; higher = wider form, narrower status column.",
+    },
+    "ui_right_scroll_px_label": {
+        "zh": "主区双列视口高度（像素）",
+        "en": "Main two-column viewport height (px)",
+    },
+    "ui_right_scroll_px_help": {
+        "zh": "左列（任务表单）固定视口高度，超出时在左列内滚动。调大时底部「返回结果」文本框也会略增高；若主区右侧出现整列竖条，请适当调小本值。",
+        "en": "Fixed-height left workbench; overflow scrolls inside the column. Raising this also grows the “Returned output” text area slightly; if a full-height scrollbar appears on the main pane, lower this value.",
+    },
+    "monitor_idle_hint": {
+        "zh": "尚无进行中的任务：填写左侧指令与媒体后提交即可；状态与导出将出现在此处。",
+        "en": "No active task yet — submit from the left; status and export will appear here.",
+    },
+    "section_instruction": {"zh": "任务指令", "en": "Instruction"},
+    "section_media": {"zh": "媒体来源", "en": "Media sources"},
+    "section_decode": {"zh": "解码与后处理", "en": "Decoding & post-process"},
+    "section_decode_hint": {
+        "zh": "展开后设置采样、长度、重复惩罚等；日常使用可保持默认折叠。",
+        "en": "Sampling, length, repetition penalty, etc. Keep collapsed for defaults.",
+    },
+    "section_actions": {"zh": "提交与轮询", "en": "Submit & refresh"},
+    "section_monitor": {"zh": "运行状态", "en": "Run status"},
+    "field_task_id": {"zh": "任务 ID", "en": "Task ID"},
+    "field_task_status": {"zh": "状态", "en": "Status"},
+    "section_result": {"zh": "输出结果", "en": "Output"},
+    "api_pill_fail": {"zh": "API 不可用", "en": "API unavailable"},
     "lang_label": {"zh": "界面语言", "en": "Language"},
     "sidebar_connection": {"zh": "连接配置", "en": "Connection"},
     "api_base_url": {"zh": "API 根地址", "en": "API base URL"},
     "poll_interval": {"zh": "轮询间隔（秒）", "en": "Poll interval (s)"},
+    "poll_interval_help": {
+        "zh": "任务提交后轮询任务状态的间隔；成功后可适当增大以降低请求频率。",
+        "en": "How often to poll task status after submit; you can increase it once stable.",
+    },
     "sidebar_generation": {"zh": "生成参数", "en": "Generation"},
+    "v2_decoding_stochastic_label": {
+        "zh": "随机采样生成",
+        "en": "Stochastic decoding",
+    },
+    "v2_decoding_stochastic_help": {
+        "zh": "勾选：按温度等进行随机采样，表达更灵活，但易出现幻觉或复读。不勾选：解码更确定，输出更稳、更可复现，适合带时间戳的实录与字幕。",
+        "en": "On: sample with temperature/top-p — more variety, higher hallucination/repetition risk. Off: near-deterministic decoding — stabler, repeatable; better for timestamped transcripts and subtitles.",
+    },
+    "v2_max_new_tokens_label": {"zh": "最大生成长度（max_new_tokens）", "en": "Max new tokens"},
+    "v2_max_new_tokens_help": {
+        "zh": "单次生成最多新增的 token 数上限。**建议**：实录/字幕 1536–2048；短答 512–1024；过长易拖慢且增加尾部失控风险。",
+        "en": "Cap on new tokens per generation. **Suggested**: transcripts/subtitles 1536–2048; short answers 512–1024; very high values slow decoding and raise tail-degeneration risk.",
+    },
+    "v2_collapse_asr_label": {"zh": "折叠 ASR 机械复读（事后）", "en": "Collapse ASR stutter (post-process)"},
+    "v2_collapse_asr_help": {
+        "zh": "开启后合并结果会折叠：句内逗号近重复、英文 slash 尾、**密集时间戳周期复读**等。**建议**：转写任务保持开启；需保留模型原文做调试时可关。",
+        "en": "Post-process merged text: comma stutter, English slash tails, **dense timestamp loops**, etc. **Suggested**: on for transcription; off only when you need raw model output.",
+    },
+    "v2_temperature_label": {"zh": "温度（temperature）", "en": "Temperature"},
+    "v2_temperature_help": {
+        "zh": "仅在「随机采样生成」开启时生效。越高输出越随机。**建议**：采样转写 0.5–0.9；创意描述可 1.0 左右。",
+        "en": "Only used when stochastic decoding is on. Higher = more random. **Suggested**: sampled transcription 0.5–0.9; creative tasks ~1.0.",
+    },
+    "v2_top_p_label": {"zh": "Top-P（nucleus）", "en": "Top-p (nucleus)"},
+    "v2_top_p_help": {
+        "zh": "仅在随机采样时生效；从概率质量核中抽样。**建议**：转写 0.9–1.0；需收窄多样性时可略降。",
+        "en": "Nucleus sampling when stochastic decoding is on. **Suggested**: transcription 0.9–1.0; lower slightly to narrow diversity.",
+    },
+    "v2_top_k_label": {"zh": "Top-K", "en": "Top-k"},
+    "v2_top_k_help": {
+        "zh": "仅在随机采样时生效；每步只从概率最高的 K 个 token 中采样。**建议**：40–60 常用默认 50。",
+        "en": "Used with stochastic decoding: sample from top-k logits. **Suggested**: 40–60; default 50 is fine.",
+    },
+    "v2_repetition_penalty_label": {"zh": "重复惩罚（生成期）", "en": "Repetition penalty (generation)"},
+    "v2_repetition_penalty_help": {
+        "zh": "大于 1.0 时传给模型 **repetition_penalty**，在解码过程中压低近期已出现 token，**提前**减轻机械复读；为 **1.0** 时不传该参数，服务端仍可读环境变量 **MOSS_AUDIO_REPETITION_PENALTY**。**建议**：实录先试 **1.08–1.12**；过大可能伤合理重复（口号、枚举）。上限 1.5。",
+        "en": "If **> 1.0**, passed as HF **repetition_penalty** to reduce loops during decoding. At **1.0**, the field is omitted so **MOSS_AUDIO_REPETITION_PENALTY** can still apply server-side. **Try** 1.08–1.12 for transcripts; too high may hurt intentional repetition. Max 1.5.",
+    },
     "model_id_optional": {"zh": "model_id（可选）", "en": "model_id (optional)"},
     "model_select_label": {"zh": "模型权重", "en": "Model weights"},
     "model_choice_default": {
@@ -63,6 +152,18 @@ _MESSAGES: dict[str, dict[str, str]] = {
         "zh": "与旧版一致：仅支持 MP4；API 会抽取音轨。",
         "en": "Same as legacy: MP4 only; the API extracts the audio track.",
     },
+    "video_upload_note": {
+        "zh": "此处仅支持 **.mp4**（与旧版一致，API 会抽取音轨）。m4a / AAC / MP3 请用下方「上传音频」。",
+        "en": "**.mp4** only (legacy behavior; API extracts audio). Use **Upload audio** below for m4a/AAC/MP3.",
+    },
+    "video_slot_non_mp4_hint": {
+        "zh": "当前文件不是 .mp4，无法作为视频抽音提交。请点右侧 ✕ 移除后，改用下方「上传音频」，或换为 .mp4。",
+        "en": "Not a .mp4 file; cannot submit as video. Remove it (✕), then use **Upload audio** below or pick a .mp4.",
+    },
+    "video_submit_mp4_only": {
+        "zh": "视频上传仅接受 .mp4；请移除当前文件后改用「上传音频」，或更换为 MP4。",
+        "en": "Video upload accepts .mp4 only; remove the file and use **Upload audio**, or pick an MP4.",
+    },
     "audio_upload": {"zh": "上传音频文件（可选）", "en": "Upload audio file (optional)"},
     "audio_path_optional": {
         "zh": "本地音频或视频路径（可选）",
@@ -92,7 +193,24 @@ _MESSAGES: dict[str, dict[str, str]] = {
     "wall_total": {"zh": "总耗时", "en": "Total time"},
     "wall_total_running": {"zh": "总耗时（累计）", "en": "Total elapsed"},
     "task_result": {"zh": "任务结果", "en": "Task result"},
+    # 主区下方结果块标题（与左侧主列同宽展示）
+    "result_heading": {"zh": "返回结果", "en": "Returned output"},
     "result_text_label": {"zh": "result_text", "en": "result_text"},
+    "export_section": {"zh": "导出结果文件", "en": "Export result files"},
+    "export_format_label": {"zh": "导出格式", "en": "Export format"},
+    "export_btn": {"zh": "导出到服务器", "en": "Export to server"},
+    "export_ok": {"zh": "已导出：", "en": "Exported:"},
+    "export_fail": {"zh": "导出失败：", "en": "Export failed:"},
+    "export_download": {"zh": "下载该文件", "en": "Download file"},
+    "export_only_succeeded": {"zh": "仅任务成功后可导出（SRT/VTT 需可解析时间戳）。", "en": "Export after success only (SRT/VTT need parseable timestamps)."},
+    "export_bilingual": {"zh": "双语字幕（原文 + 机译第二行）", "en": "Bilingual subtitles (source + machine-translated line)"},
+    "export_bilingual_help": {
+        "zh": "勾选后服务端按 cue **逐条**纯文本机译第二行（不合并、不改时间轴）；自动从全文抽**拉丁专名表**统一拼写；cue 很多时会**分批**请求。耗时更长，输出 *.bilingual.srt / *.bilingual.vtt。",
+        "en": "Runs text-only translation **per cue** (no merge, timestamps unchanged), with an auto **Latin glossary** and **batched** requests when there are many cues. Slower; outputs *.bilingual.srt / *.bilingual.vtt.",
+    },
+    "export_translate_to": {"zh": "第二行译文语言", "en": "Second-line translation language"},
+    "export_lang_en": {"zh": "英文", "en": "English"},
+    "export_lang_zh": {"zh": "简体中文", "en": "Chinese (Simplified)"},
     "api_connected": {"zh": "API 已连接", "en": "API connected"},
     "api_failed": {"zh": "API 连接失败", "en": "API connection failed"},
     "no_task_cancel": {"zh": "当前没有可取消的任务。", "en": "No task to cancel."},
@@ -111,7 +229,7 @@ _MESSAGES: dict[str, dict[str, str]] = {
     "unit_hour": {"zh": "小时", "en": "h"},
     "wall_fmt_submin": {"zh": "{m} 分 {sec:.1f} 秒", "en": "{m}m {sec:.1f}s"},
     "wall_fmt_hours": {"zh": "{h} 小时 {m} 分", "en": "{h}h {m}m"},
-    "preset_expander_title": {"zh": "预设场景（一键填入指令）", "en": "Scenario presets (fill instruction)"},
+    "preset_expander_title": {"zh": "场景模板（一键填入）", "en": "Scene presets (fill in)"},
     "preset_select_label": {"zh": "选择场景", "en": "Scenario"},
     "preset_placeholder": {"zh": "— 请选择 —", "en": "— Choose —"},
     "preset_apply_btn": {"zh": "应用到指令框", "en": "Apply to instruction"},

@@ -1,0 +1,99 @@
+# CubeStudio：Streamlit 官方主题（config.toml）驱动浅色/深色与侧栏，
+# 与 https://docs.streamlit.io/develop/concepts/configuration/theming 一致。
+# 布局/滚动等仍由 v2/apps/ui_client/streamlit_layout.py 负责（非颜色类 CSS）。
+#
+# 上传上限说明见原 [server] 注释。
+[server]
+maxUploadSize = 2048
+
+# ---------------------------------------------------------------------------
+# 浅色：清爽中性底 + 青绿主色（语音识别 / 工具感，主按钮白字需足够对比）
+# ---------------------------------------------------------------------------
+[theme.light]
+primaryColor = "#0f766e"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f5f9"
+textColor = "#0f172a"
+linkColor = "#0d9488"
+borderColor = "#cbd5e1"
+codeBackgroundColor = "#f8fafc"
+codeTextColor = "#334155"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "10px"
+buttonRadius = "10px"
+linkUnderline = false
+baseFontSize = 15
+baseFontWeight = 400
+headingFontSizes = ["30px", "22px", "18px", "16px", "14px", "12px"]
+headingFontWeights = [600, 600, 600, 500, 500, 500]
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+codeFontSize = "13px"
+codeFontWeight = 400
+dataframeBorderColor = "#cbd5e1"
+dataframeHeaderBackgroundColor = "#f1f5f9"
+chartCategoricalColors = ["#0f766e", "#0d9488", "#0369a1", "#7c3aed", "#b45309", "#be123c", "#64748b"]
+chartSequentialColors = ["#f0fdfa", "#ccfbf1", "#99f6e4", "#5eead4", "#2dd4bf", "#14b8a6", "#0d9488", "#0f766e", "#115e59", "#134e4a"]
+redColor = "#be123c"
+orangeColor = "#c2410c"
+yellowColor = "#ca8a04"
+greenColor = "#15803d"
+blueColor = "#0369a1"
+violetColor = "#6d28d9"
+grayColor = "#64748b"
+
+[theme.light.sidebar]
+backgroundColor = "#f8fafc"
+secondaryBackgroundColor = "#f1f5f9"
+textColor = "#0f172a"
+borderColor = "#cbd5e1"
+primaryColor = "#0f766e"
+codeBackgroundColor = "#f1f5f9"
+
+# ---------------------------------------------------------------------------
+# 深色：近 GitHub dark 层次 + 亮青主色，侧栏略更深以区分主区
+# ---------------------------------------------------------------------------
+[theme.dark]
+primaryColor = "#2dd4bf"
+backgroundColor = "#0f1419"
+secondaryBackgroundColor = "#1e293b"
+textColor = "#f1f5f9"
+linkColor = "#5eead4"
+borderColor = "#334155"
+codeBackgroundColor = "#0b1220"
+codeTextColor = "#e2e8f0"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "10px"
+buttonRadius = "10px"
+linkUnderline = false
+baseFontSize = 15
+baseFontWeight = 400
+headingFontSizes = ["30px", "22px", "18px", "16px", "14px", "12px"]
+headingFontWeights = [600, 600, 600, 500, 500, 500]
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+codeFontSize = "13px"
+codeFontWeight = 400
+dataframeBorderColor = "#334155"
+dataframeHeaderBackgroundColor = "#1e293b"
+chartCategoricalColors = ["#2dd4bf", "#38bdf8", "#a78bfa", "#fbbf24", "#fb7185", "#4ade80", "#94a3b8"]
+chartSequentialColors = ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#0f766e", "#14b8a6", "#2dd4bf", "#5eead4", "#ccfbf1"]
+redColor = "#fb7185"
+orangeColor = "#fb923c"
+yellowColor = "#fbbf24"
+greenColor = "#4ade80"
+blueColor = "#38bdf8"
+violetColor = "#a78bfa"
+grayColor = "#94a3b8"
+
+[theme.dark.sidebar]
+backgroundColor = "#0c1929"
+secondaryBackgroundColor = "#132337"
+textColor = "#e2e8f0"
+borderColor = "#1e3a52"
+primaryColor = "#2dd4bf"
+codeBackgroundColor = "#0b1220"
